@@ -160,7 +160,7 @@ internal class ExportAndImportModSettingsMod : Mod
                         var modType = mod.GetType();
                         LoadedModManager.runningModClasses.Remove(LoadedModManager.runningModClasses
                             .First(pair => modType == pair.Key).Key);
-                        Log.Message("[ExportAndImportModSettings] Imported settings for mod: " + modFolderName);
+                        Log.Message($"[ExportAndImportModSettings] Imported settings for mod: {modFolderName}");
                         settingsImported++;
                     }
 

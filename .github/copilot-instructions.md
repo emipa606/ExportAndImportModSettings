@@ -1,44 +1,51 @@
 # GitHub Copilot Instructions for RimWorld Mod: Export and Import Mod Settings
 
-## Overview
-### Mod Name: Export and Import Mod Settings
-**Author:** Mlie  
-**PackageId:** Mlie.ExportAndImportModSettings  
+## Mod Overview and Purpose
+The "Export and Import Mod Settings" mod was developed to simplify the process of managing mod-specific configurations within RimWorld, especially for users curating and sharing mod-packs. Instead of modifying each mod individually to allow exporting settings, this mod integrates with the game to provide a unified solution. It enables players to export their current mod settings to a specified location and import them back, transferring configurations easily between different setups.
 
-The "Export and Import Mod Settings" mod is designed to address requests from users who wish to create mod-packs with specific pre-configured settings. Instead of implementing this functionality within each individual mod, this mod provides a centralized solution to export and import mod settings universally for all mods (except HugsLib).
-
-## Purpose
-This mod facilitates the exporting and importing of mod settings for a streamlined user experience when configuring mods within RimWorld's mod-options window. It benefits users who create or use mod-packs by allowing them to easily save and load their desired mod configurations.
+### Mod Features
+- **Export Current Mod Settings**: Users can export settings for any mod via the options menu, except for mods using HugsLib due to its unique settings management.
+- **Import Mod Settings**: Overwrites existing settings with configurations from a file and reloads mods to apply changes.
+- **Export/Import All Active Mods**: Offers functionality from the mod settings window to handle all active mods at once.
+- **Customizable File Location**: Default export/import location is set to the desktop but can be adjusted in the mod's settings.
 
 ## Key Features and Systems
-- **Export/Import Buttons:** Adds two buttons at the top of the mod-options window for exporting and importing current mod settings. These settings are saved to a user-specified directory (default: Desktop).
-- **Batch Operations:** Users have the capability to export or import settings for all active mods from within the mod's settings window.
-- **Persistence and Reload:** Importing settings overwrites current settings and reloads the mod to apply updates. Users may need to restart the game to ensure settings are applied correctly, particularly if warnings/errors are encountered.
+- **User Interface Integration**: Adds buttons to the mod-options menu for easy access to export/import functionalities.
+- **Settings Management**: Automates the backup and restoration of mod configurations.
+- **Error Handling**: Built-in mechanisms to address potential issues that arise from setting imports.
 
 ## Coding Patterns and Conventions
-- **C# Overview:** The project includes 4 C# files, defining 5 types and 10 members. 
-- **File Organization:** Each functionality is encapsulated within its respective class, following SOLID principles where possible.
-    - `ExportAndImportModSettings.cs`
-    - `Dialog_ModSettings_DoWindowContents.cs`
-    - `ExportAndImportModSettingsSettings.cs`
-    - `ExportAndImportModSettingsMod.cs`
-- **Naming Conventions:** Follows C# camelCase for methods and PascalCase for types.
-- **Modular Design:** The use of individual classes for handling specific tasks (e.g., settings management) ensures a modular and maintainable codebase.
+- **Namespace Usage**: Grouping related functionalities within appropriate namespaces for code clarity.
+- **Class Structuring**: Each C# file contains one primary class relevant to a specific feature of the mod.
+- **Method Naming**: Methods are clearly named to denote their functionality, enhancing readability (e.g., `GetDefaultSaveLocation`, `DoSettingsWindowContents`).
 
 ## XML Integration
-- **Absence of XML Files:** This project currently does not utilize XML files for definitions or configurations, focusing instead on C# scripts for programmatic configuration and operation.
+Although this mod primarily utilizes C# for its logic, it doesn't directly include XML files. Integration with XML settings from other mods is handled via C# logic that reads and writes configurations in RimWorld's mod-settings XML format.
 
 ## Harmony Patching
-- **Harmony Usage:** The mod uses Harmony patches to extend and modify the behavior of RimWorld's existing classes and methods.
-- **Example Patch:** The `Dialog_ModSettings_DoWindowContents` class includes a Postfix patch to inject custom logic after the original method execution.
+- **Postfix Patch**: Applied within the `Dialog_ModSettings_DoWindowContents` class to augment the mod-options window. This allows for non-destructive modifications adding the export/import buttons while maintaining compatibility with other mods.
+
+csharp
+[HarmonyPatch(typeof(Dialog_ModSettings), "DoWindowContents")]
+public static class Dialog_ModSettings_DoWindowContents
+{
+    // Adds functionality after the original method
+    static void Postfix(Dialog_ModSettings __instance, Rect rect)
+    {
+        // Code to add export/import buttons
+    }
+}
+
 
 ## Suggestions for Copilot
-- **Button Placement Logic:** Suggest code snippets that modify or extend the UI elements in RimWorld to better position or style the export/import buttons.
-- **Directory Selection:** Assist with improving or altering the directory selection mechanism for exports, utilizing system path dialogues or settings.
-- **Error Handling:** Provide suggestions for more robust error handling to catch common or user-specific errors during the import/export process.
-- **Performance Optimization:** Copilot can contribute by suggesting runtime optimizations or refactoring opportunities that enhance performance when processing settings.
+To maximize the utility of GitHub Copilot within the context of this RimWorld mod, consider the following prompts and use cases:
+- **UI Elements**: "Create a button for mod settings window that triggers export functionality."
+- **File Handling**: "Generate code to compare two mod setting files for differences."
+- **Localization**: "Add support for multi-language settings descriptions in the mod options."
+- **Error Checking**: "Add error handling for file operations when exporting mod settings."
+- **Performance Optimization**: "Suggest improvements for file I/O operations regarding large mod setting imports."
 
-By adhering to these guidelines and leveraging the existing structure, contributors can effectively enhance the mod while maintaining consistency in coding standards and functionality.
+By following these guidelines, contributions to the mod can remain consistent, robust, and efficient, supporting an enhanced user experience for managing mod settings in RimWorld.
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -52,4 +59,6 @@ By adhering to these guidelines and leveraging the existing structure, contribut
 ## Hard rules (must follow)
 - Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
 - Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
 

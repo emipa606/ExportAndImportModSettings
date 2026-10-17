@@ -1,5 +1,8 @@
 # Changelog for ExportAndImportModSettings
 
+1.7.0 - Mod updated for 1.7 and passed autotests
+
+
 1.6.2 - Now logs what mods settings are replaced when doing a full import
 
 
